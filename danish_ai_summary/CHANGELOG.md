@@ -1,5 +1,12 @@
 # Changelog
 
+### 2026-12-03 — Authored SINTA 3 Scientific Paper on CIFAR-100 Classification (CNN vs RF vs SVM)
+- What: Audited `Week_14/CIFAR-100_MENGGUNAKAN_CNN_1ENSAMBLE_1ALGORITMATUNGGAL.ipynb` across all metrics and extracted 7 PNG figures (`Week_14/figures/fig01_sample_cifar100.png` through `fig07_roc_svm.png`).
+- What: Searched and live-verified 17 primary scholarly references via Crossref metadata + HTTP GET (`100% HTTP 200 OK`, zero 404/403; 14 recent 2020–2025 = 82.4%), documented in `Week_14/DAFTAR_PUSTAKA_CIFAR100.md`.
+- What: Authored full 5-chapter SINTA 3 / IEEE 2-column journal manuscript (`Week_14/NASKAH_JURNAL_CIFAR100_SINTA3.md`) and built publication-grade Word document (`Week_14/Artikel_Jurnal_SINTA3_CIFAR100.docx`, 7 A4 pages) via `Week_14/generate_cifar100_paper.py`, including Bab 4 Hasil dan Pembahasan with 3 full-width tables (Accuracy–Precision–ROC-AUC hold-out, 10-Fold CV CNN per fold, 10-Fold CV 3-model comparison) and all 7 embedded figures.
+- Files: `Week_14/DAFTAR_PUSTAKA_CIFAR100.md`, `Week_14/NASKAH_JURNAL_CIFAR100_SINTA3.md`, `Week_14/generate_cifar100_paper.py`, `Week_14/Artikel_Jurnal_SINTA3_CIFAR100.docx`, `Week_14/figures/`, `DANISH_AI_SUMMARY.md`, `danish_ai_summary/CURRENT_STATE.md`, `danish_ai_summary/CHANGELOG.md`.
+- Verified: Ran `python3 Week_14/generate_cifar100_paper.py` (335,539 bytes); converted to PDF via LibreOffice and rendered all 7 pages via `pdftoppm` (`150 DPI`), visually inspecting every page for clean tables, zero clipping, and left-aligned reference wrapping.
+
 ### 2026-11-18 — Solved Week 12 Clustering Manual Assignment & Converted Lecture Module to Markdown
 - What: Converted lecture module `Week_12/Modul_11_Klastering_Rev06.docx` to high-fidelity Markdown `Week_12/Modul_11_Klastering_Rev06.md` (3,130 lines, 80,636 chars), extracting 9 images to `Week_12/images/` and capturing all 497 OMML math formulas, 44 tables, and Python implementation.
 - What: Fully calculated and authored folio-ready assignment solution `Week_12/JAWABAN_TUGAS_KLASTERING_KMEANS_AGLOMERATIF.md` for both K-Means and Hierarchical Agglomerative Clustering (HAC Single Linkage) on Minimarket customer behavior dataset ($N=6$, spend scaled to hundreds of thousands IDR: $1.0$ to $10.0$).
