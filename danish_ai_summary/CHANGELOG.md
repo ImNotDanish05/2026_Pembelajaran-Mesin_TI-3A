@@ -1,5 +1,10 @@
 # Changelog
 
+### 2026-12-09 — Converted Week 15 ANN/SLP/MLP Reference Documents (.docx -> .md)
+- What: Converted all 5 `.docx` files in `Week_15/referensi/` to GitHub-Flavored Markdown (`.md`) with full preservation of headings, numbered/bullet lists, 85 tables, 290 OMML math formulas, and 10 embedded PNG media files (12 image references) organized in per-document subfolders under `Week_15/referensi/images/`.
+- Files: `Week_15/referensi/03A-Modul_ANN_SLP_MLP.md`, `Week_15/referensi/03B-Latihan_SLP_Regresi.md`, `Week_15/referensi/03C-Latihan_SLP_Klasifikasi.md`, `Week_15/referensi/03D-Latihan_MLP_Klasifikasi_Epoch_3.md`, `Week_15/referensi/03E-Latihan_MLP_Regresi_Prediksi_Harga_Rumah.md`, `Week_15/referensi/images/`, `DANISH_AI_SUMMARY.md`, `danish_ai_summary/CURRENT_STATE.md`, `danish_ai_summary/CHANGELOG.md`.
+- Verified: Python XML audit confirmed exact table count match (`27, 10, 7, 24, 17`), image reference match (`8, 0, 0, 2, 2`) with zero missing image files, zero malformed headings, and 100% presence of all 290 `<m:oMath>` formulas.
+
 ### 2026-12-03 — Authored SINTA 3 Scientific Paper on CIFAR-100 Classification (CNN vs RF vs SVM)
 - What: Audited `Week_14/CIFAR-100_MENGGUNAKAN_CNN_1ENSAMBLE_1ALGORITMATUNGGAL.ipynb` across all metrics and extracted 7 PNG figures (`Week_14/figures/fig01_sample_cifar100.png` through `fig07_roc_svm.png`).
 - What: Searched and live-verified 17 primary scholarly references via Crossref metadata + HTTP GET (`100% HTTP 200 OK`, zero 404/403; 14 recent 2020–2025 = 82.4%), documented in `Week_14/DAFTAR_PUSTAKA_CIFAR100.md`.

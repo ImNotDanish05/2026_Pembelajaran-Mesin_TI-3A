@@ -34,6 +34,7 @@ Machine learning coursework repository covering supervised learning implementati
 - `Week_12/` — Modul Perkuliahan Klastering: K-Means & Hierarchical Agglomerative Clustering (HAC) perhitungan manual bertahap dataset karhutla simulasi 6 wilayah, normalisasi Min-Max, matriks jarak, linkage, dendrogram, evaluasi internal (WCSS, Silhouette, DBI, CHI, Cophenetic Correlation), implementasi Python, dan 9 visualisasi grafis (`Modul_11_Klastering_Rev06.docx` terkonversi penuh ke `Modul_11_Klastering_Rev06.md` dan `images/`).
 - `Week_13/` — Notebook eksperimen awal (`Untitled22.ipynb`).
 - `Week_14/` — Klasifikasi citra CIFAR-100 (`CIFAR-100_MENGGUNAKAN_CNN_1ENSAMBLE_1ALGORITMATUNGGAL.ipynb`) membandingkan CNN, Random Forest Classifier, dan SVM; lengkap dengan artikel jurnal SINTA 3 (`Artikel_Jurnal_SINTA3_CIFAR100.docx`, `NASKAH_JURNAL_CIFAR100_SINTA3.md`), 17 daftar pustaka teraudit HTTP 200 OK (`DAFTAR_PUSTAKA_CIFAR100.md`), skrip generator (`generate_cifar100_paper.py`), dan 7 figur (`figures/`).
+- `Week_15/` — Modul & latihan ANN (Single Layer Perceptron & Multi-Layer Perceptron): `referensi/` berisi 5 file `.docx` yang sudah dikonversi ke `.md` beserta gambar ekstraksi (`referensi/images/`), `data/`, dan `Program_Jupyter/`.
 
 ## Notes index (what to read when)
 | Need | Read |
@@ -52,4 +53,4 @@ Machine learning coursework repository covering supervised learning implementati
 - `.git/` — repository version control metadata.
 - Original dataset archives or generated artifacts unless instructed.
 
-<!-- last verified: 2026-12-03 -->
+<!-- last verified: 2026-12-09 -->
