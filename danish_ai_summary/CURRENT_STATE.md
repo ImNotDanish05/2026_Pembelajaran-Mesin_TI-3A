@@ -2,37 +2,35 @@
 Updated: 2026-12-09
 
 ## Goal in Progress
-Tidak ada tugas aktif yang tertunda. Pekerjaan terbaru (Week 15: konversi 5 dokumen `.docx` di `Week_15/referensi/` ke Markdown `.md` beserta ekstraksi seluruh gambar) telah selesai 100%.
+Menyiapkan dan melatih `Week_15/Program_Jupyter/Single_Layer_Perceptron_(SLP)-untuk_kasus_Regresi.ipynb` (hanya SLP Regresi pada dataset Real Estate Valuation `N=414`), lalu menyusun laporan jurnal format SINTA 3 seperti Week 14 berdasarkan bukti eksekusi nyata.
 
 ## Done So Far
-- **Week 15 (Konversi `.docx` ke `.md` pada `Week_15/referensi/`):**
-  - Mengonversi seluruh 5 file `.docx` menjadi Markdown GFM dengan preservasi penuh tabel, rumus matematika Unicode (`<m:oMath>`), daftar bernomor/bullet, dan gambar:
-    1. `Week_15/referensi/03A-Modul_ANN_SLP_MLP.md` (1.158 baris, 27 tabel, 134 rumus OMML, 8 gambar di `images/03A-Modul_ANN_SLP_MLP/`).
-    2. `Week_15/referensi/03B-Latihan_SLP_Regresi.md` (326 baris, 10 tabel, 41 rumus OMML).
-    3. `Week_15/referensi/03C-Latihan_SLP_Klasifikasi.md` (240 baris, 7 tabel, 15 rumus OMML).
-    4. `Week_15/referensi/03D-Latihan_MLP_Klasifikasi_Epoch_3.md` (628 baris, 24 tabel, 63 rumus OMML, 2 referensi gambar ke `images/03D-Latihan_MLP_Klasifikasi_Epoch_3/image1.png`).
-    5. `Week_15/referensi/03E-Latihan_MLP_Regresi_Prediksi_Harga_Rumah.md` (407 baris, 17 tabel, 37 rumus OMML, 2 referensi gambar ke `images/03E-Latihan_MLP_Regresi_Prediksi_Harga_Rumah/image1.png`).
+- **Week 15 (Referensi `.docx` -> `.md`):** Seluruh 5 file di `Week_15/referensi/` telah dikonversi ke Markdown beserta gambar (`images/`).
+- **Week 15 (Notebook SLP Regresi):** `Week_15/Program_Jupyter/Single_Layer_Perceptron_(SLP)-untuk_kasus_Regresi.ipynb` diperbarui dari 3 cell menjadi **17 cell** (seluruh cell Python lolos `ast.parse`) berdasarkan pedoman modul `03A` & `03B`:
+  - EDA (`N=414`, drop `No`, cek missing/duplikat, statistik deskriptif, heatmap korelasi Pearson & distribusi `Y` -> `fig01`).
+  - Split anti-leakage `64% Train (264) / 16% Val (67) / 20% Test (83)` dengan `StandardScaler` fit hanya pada `Train`.
+  - Arsitektur SLP Regresi Keras (`Input(6)` -> `Dense(1, activation='linear')`, loss `mse`) dengan 4 konfigurasi optimasi (`SLP-BatchGD`, `SLP-SGD`, `SLP-Adam lr=0.001`, `SLP-Adam lr=0.01`) + `EarlyStopping(patience=25)`.
+  - Kurva konvergensi `loss` vs `val_loss` (`fig02`), ekstraksi bobot & bias + persamaan skala asli, tabel evaluasi Validation & Testing (`MAE, MSE, RMSE, R2`), 10 sampel prediksi uji, diagnostik regresi (Actual vs Predicted, Residual plot, Q-Q plot `fig03`, histogram residual `fig04`), dan `10-Fold Cross-Validation` anti-leakage (`validation_split=0.15` internal fold, `fig05`, export CSV & PNG 300 DPI ke `output_slp/`).
 
 ## Exactly Where I Stopped
-Seluruh konversi dan audit verifikasi `Week_15/referensi/` selesai 100%. Menunggu arahan pengguna selanjutnya (misalnya terkait `Week_15/data/` atau `Week_15/Program_Jupyter/`).
+Kode notebook `Single_Layer_Perceptron_(SLP)-untuk_kasus_Regresi.ipynb` selesai disusun dan siap dijalankan user di Google Colab (karena paket `numpy`, `pandas`, `sklearn`, `tensorflow` tidak terpasang secara lokal).
 
 ## Next Steps (in order)
-1. Menunggu instruksi pengguna berikutnya untuk materi Week 15 (ANN SLP/MLP).
+1. User push/buka notebook di Google Colab, jalankan **Run all**, lalu simpan/unduh `.ipynb` yang sudah terisi output eksekusi ke repo lokal.
+2. AI menginspeksi seluruh output & gambar hasil eksekusi nyata, mencari & memverifikasi daftar pustaka (`HTTP 200 OK`), lalu menyusun laporan jurnal format SINTA 3 (`.md` + `.docx`) seperti Week 14.
 
 ## Half-Done / Uncommitted Changes
-- `Week_15/referensi/*.md` dan `Week_15/referensi/images/` baru dibuat.
-- `DANISH_AI_SUMMARY.md`, `danish_ai_summary/CURRENT_STATE.md`, `danish_ai_summary/CHANGELOG.md` diperbarui.
+- `Week_15/Program_Jupyter/Single_Layer_Perceptron_(SLP)-untuk_kasus_Regresi.ipynb` (belum dijalankan di Colab; `outputs: []` pada cell baru).
 
 ## Findings So Far
-- Kelima `.docx` di `Week_15/referensi/` memakai OMML berisi `<m:t>` teks Unicode (bukan fraction/math-tree XML kompleks) dan tabel murni tanpa merge (`gridSpan=0, vMerge=0`).
-- `03D` dan `03E` masing-masing menautkan `image1.png` dua kali pada dokumen asli (bagian pengantar & bagian arsitektur).
-- `pandoc` tidak terpasang di sistem Linux; konversi dilakukan melalui `zipfile` + `xml.etree.ElementTree` langsung.
+- Dataset `Week_15/data/Regresi-Real_estate_valuation_data_set.xlsx`: 414 baris data (`415` baris termasuk header), kolom `No`, `X1`–`X6`, target `Y`.
+- Paket lokal Linux: `numpy`, `pandas`, `sklearn`, `tensorflow`, `scipy`, `matplotlib` tidak terpasang; hanya `openpyxl` & `.python_packages` (`python-docx`, `lxml`).
 
 ## Tried and Failed (don't repeat)
-- Mengekstrak media langsung ke satu folder datar `images/` akan menimpa `image1.png` antarfile (`03A`, `03D`, `03E`); gunakan subfolder `images/<nama_file>/`.
-
-## Open Questions / Waiting on the User
 - Tidak ada.
 
+## Open Questions / Waiting on the User
+- Menunggu hasil eksekusi notebook dari Google Colab untuk penyusunan laporan.
+
 ## How to Verify
-- Periksa jumlah tabel, gambar, dan rumus di `Week_15/referensi/*.md` terhadap `.docx` aslinya via `zipfile` + `xml.etree.ElementTree`.
+- Di Google Colab: jalankan semua cell pada `Week_15/Program_Jupyter/Single_Layer_Perceptron_(SLP)-untuk_kasus_Regresi.ipynb` dan pastikan folder `output_slp/` berisi 5 PNG & 6 CSV serta seluruh tabel/grafik muncul di output notebook.
